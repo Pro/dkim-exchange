@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a problem with DkimSigner
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **AI usage policy:** AI tools may be used, but a person remains responsible for every submitted contribution. Read the [AI usage policy](../../AI.md), and do not include private keys, credentials, production settings, or other secrets.
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows Server version
+      placeholder: "Windows Server 2022"
+    validations:
+      required: true
+  - type: input
+    id: exchange-version
+    attributes:
+      label: Exchange version
+      placeholder: "Exchange Server 2019 CU..."
+    validations:
+      required: true
+  - type: input
+    id: dkim-version
+    attributes:
+      label: Installed DKIM Exchange version
+      placeholder: "3.5.3"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the problem and include relevant error messages or log entries.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

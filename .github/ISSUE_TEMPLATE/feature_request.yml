@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement for DkimSigner
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **AI usage policy:** AI tools may be used, but a person remains responsible for every submitted contribution. Read the [AI usage policy](../../AI.md), and do not include private keys, credentials, production settings, or other secrets.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem would this feature solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior or solution you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe any alternative solutions or workarounds you have considered.
+    validations:
+      required: false
