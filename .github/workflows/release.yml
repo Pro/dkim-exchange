@@ -1,0 +1,77 @@
+name: Release
+
+# Builds the packages from a version tag and puts them in a draft release.
+# Nothing is public until someone checks the draft and publishes it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
+
+      # No package cache here: a release should not depend on files from earlier runs
+      - name: Build, test and package
+        shell: pwsh
+        run: ./build/build.ps1 -OutputPath dist
+
+      - name: Check that the tag matches the version
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $package = "dist/dkim-exchange-$($env:TAG -replace '^v', '').zip"
+          if (-not (Test-Path $package)) {
+            throw "Tag $env:TAG doesn't match the built version: $((Get-ChildItem dist/dkim-exchange-*.zip).Name)"
+          }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  draft:
+    name: Create draft release
+    needs: build
+    runs-on: ubuntu-latest
+    # Only this job can write, and it runs no code from the repository
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist
+
+      - name: Check the hashes
+        working-directory: dist
+        run: sha256sum --check --strict SHA256SUMS.txt
+
+      # Lets anyone check where a package was built: gh attestation verify <zip> --repo <owner>/<repo>
+      - name: Attest where the packages were built
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.zip
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/*.zip dist/SHA256SUMS.txt --draft --prerelease --verify-tag --title "$TAG" --generate-notes

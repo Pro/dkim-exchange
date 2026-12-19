@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: nuget
+    directories:
+      - /src/Configuration.DkimSigner.Cli
+      - /src/Exchange.DkimSigner
+      - /tests/DkimSigner.Tests
+    schedule:
+      interval: monthly
