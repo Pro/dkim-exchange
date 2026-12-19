@@ -261,25 +261,14 @@ namespace Configuration.DkimSigner.Cli
 
 		private static void ExtractSafe(string zipPath, string extractPath)
 		{
-			string root = Path.GetFullPath(extractPath);
-			if (!root.EndsWith(Path.DirectorySeparatorChar.ToString()))
-			{
-				root += Path.DirectorySeparatorChar;
-			}
+			string fullExtractRoot = Path.GetFullPath(extractPath + Path.DirectorySeparatorChar);
 
 			using (ZipArchive archive = ZipFile.OpenRead(zipPath))
 			{
 				foreach (ZipArchiveEntry entry in archive.Entries)
 				{
-					string relative = entry.FullName.Replace('/', Path.DirectorySeparatorChar);
-					if (Path.IsPathRooted(relative))
-					{
-						throw new InvalidDataException("The configuration zip contains a path outside the package.");
-					}
-
-					string destination = Path.GetFullPath(Path.Combine(extractPath, relative));
-					if (!destination.StartsWith(root, StringComparison.OrdinalIgnoreCase) &&
-						!string.Equals(destination, Path.GetFullPath(extractPath), StringComparison.OrdinalIgnoreCase))
+					string destination = Path.GetFullPath(Path.Combine(extractPath, entry.FullName));
+					if (!destination.StartsWith(fullExtractRoot, StringComparison.OrdinalIgnoreCase))
 					{
 						throw new InvalidDataException("The configuration zip contains a path outside the package.");
 					}
