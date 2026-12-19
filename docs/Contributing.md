@@ -216,7 +216,7 @@ The configuration tool installs only releases with a file named `dkim-exchange-<
 
 Configuration tools up to version 3.5.1 install from the source code of the tag and need the compiled files in it. They can't update to releases made this way. Users of those versions have to download the new package once.
 
-To check where a package was built, use the GitHub CLI: `gh attestation verify dkim-exchange-<version>.zip --repo ehlo-pl/dkim-exchange`
+To check where a package was built, use the GitHub CLI: `gh attestation verify dkim-exchange-<version>.zip --repo ehlo-pl/dkim-exchange-transportagent`
 
 ### Debugging
 If you want to debug the .dll on your Exchange Server, you need to install [Visual Studio Remote Debugging](http://msdn.microsoft.com/en-us/library/vstudio/bt727f1t.aspx) on the Server.

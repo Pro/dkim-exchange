@@ -22,7 +22,7 @@ This repository contains a Microsoft Exchange transport agent. The release is di
 
 The CLI library links selected source files from `src/Exchange.DkimSigner/` rather than duplicating implementations. Do not create a second copy when changing shared configuration, domain, or key code.
 
-The Git remote, product constants, docs, and the configuration tool use `ehlo-pl/dkim-exchange`.
+The Git remote is `ehlo-pl/dkim-exchange-transportagent`. Product constants, package names, and the configuration tool still use `dkim-exchange`.
 
 ## Environment and build commands
 

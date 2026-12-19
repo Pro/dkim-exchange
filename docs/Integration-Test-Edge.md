@@ -44,7 +44,7 @@ LAB01 send ------------------------> EDGE01 ----------------> LAB01 sink
 
 Download them on a machine with internet access:
 
-1. `dkim-exchange-<version>.zip` and `SHA256SUMS.txt` from the [releases page](https://github.com/ehlo-pl/dkim-exchange/releases), and the same for the previous version (for test U-01).
+1. `dkim-exchange-<version>.zip` and `SHA256SUMS.txt` from the [releases page](https://github.com/ehlo-pl/dkim-exchange-transportagent/releases), and the same for the previous version (for test U-01).
 2. [`tests/Integration/dkimlab.py`](../tests/Integration/dkimlab.py) from the tag that you are testing.
 3. The Python packages. Use the same operating system and Python version as on `LAB01`:
 

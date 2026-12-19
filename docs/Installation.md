@@ -9,7 +9,7 @@ Release packages:
 
 ## Install
 
-1. Download `dkim-exchange-<version>.zip` from the [releases page](https://github.com/ehlo-pl/dkim-exchange/releases).
+1. Download `dkim-exchange-<version>.zip` from the [releases page](https://github.com/ehlo-pl/dkim-exchange-transportagent/releases).
 2. Put `SHA256SUMS.txt` from the same release next to the zip and compare the hash:
    `Get-FileHash .\dkim-exchange-<version>.zip`
 3. Remove the download mark if Windows added one:

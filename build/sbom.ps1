@@ -98,14 +98,14 @@ foreach ($file in Get-ChildItem -LiteralPath $ModulePath -File | Sort-Object Nam
         if ($componentVersion -ne $Version) {
             throw "$($file.Name) is $componentVersion, expected $Version."
         }
-        $purl = 'pkg:github/ehlo-pl/dkim-exchange@{0}?file_name={1}' -f $Version, $file.Name
+        $purl = 'pkg:github/ehlo-pl/dkim-exchange-transportagent@{0}?file_name={1}' -f $Version, $file.Name
         $components.Add((New-FileComponent -Path $file.FullName -Name ([IO.Path]::GetFileNameWithoutExtension($file.Name)) -Type 'library' -ComponentVersion $Version -Purl $purl -License 'LGPL-3.0-or-later' -Publisher 'dkim-exchange'))
         $dependsOn.Add($purl)
         continue
     }
 
     if ($file.Name -in @('DkimSigner.psd1', 'DkimSigner.psm1')) {
-        $purl = 'pkg:github/ehlo-pl/dkim-exchange@{0}?file_name={1}' -f $Version, $file.Name
+        $purl = 'pkg:github/ehlo-pl/dkim-exchange-transportagent@{0}?file_name={1}' -f $Version, $file.Name
         $components.Add((New-FileComponent -Path $file.FullName -Name $file.Name -Type 'file' -ComponentVersion $Version -Purl $purl -License 'LGPL-3.0-or-later' -Publisher 'dkim-exchange'))
         $dependsOn.Add($purl)
     }
@@ -140,7 +140,7 @@ foreach ($item in $runtime) {
     $dependsOn.Add($item.'bom-ref')
 }
 
-$productRef = 'pkg:github/ehlo-pl/dkim-exchange@' + $Version
+$productRef = 'pkg:github/ehlo-pl/dkim-exchange-transportagent@' + $Version
 $bom = [ordered]@{
     bomFormat = 'CycloneDX'
     specVersion = '1.5'
@@ -164,9 +164,9 @@ $bom = [ordered]@{
             licenses = @(New-License 'LGPL-3.0-or-later')
             purl = $productRef
             externalReferences = @(
-                @{ type = 'vcs'; url = 'https://github.com/ehlo-pl/dkim-exchange' }
-                @{ type = 'website'; url = 'https://github.com/ehlo-pl/dkim-exchange' }
-                @{ type = 'license'; url = 'https://github.com/ehlo-pl/dkim-exchange/blob/master/LICENSE' }
+                @{ type = 'vcs'; url = 'https://github.com/ehlo-pl/dkim-exchange-transportagent' }
+                @{ type = 'website'; url = 'https://github.com/ehlo-pl/dkim-exchange-transportagent' }
+                @{ type = 'license'; url = 'https://github.com/ehlo-pl/dkim-exchange-transportagent/blob/master/LICENSE' }
             )
         }
     }

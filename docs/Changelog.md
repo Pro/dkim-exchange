@@ -22,7 +22,7 @@ The signing path is still MimeKit inside `MSExchangeTransport`. The 3.5 line add
 * 3.5.x supports Exchange Server SE RTM (15.2.2562.17) and later, including SE CU1. Exchange 2019, 2016 CU13+, and 2013 CU23+ stay on 3.4.0. Older Exchange stays on 3.3.4.
 * The runtime requirement is .NET Framework 4.8 or later, on Windows Server 2019, 2022, or 2025.
 * Server Core is usable: install and configuration no longer need the GUI.
-* Releases are published on [ehlo-pl/dkim-exchange](https://github.com/ehlo-pl/dkim-exchange/releases). The 3.4.0 configuration tool still checks the original repository, so it will not offer 3.5.x.
+* Releases are published on [ehlo-pl/dkim-exchange-transportagent](https://github.com/ehlo-pl/dkim-exchange-transportagent/releases). The 3.4.0 configuration tool still checks the original repository, so it will not offer 3.5.x.
 * The only release package is `dkim-exchange-<version>.zip`. `SHA256SUMS.txt` lists `{hash}  {filename}` with two spaces.
 * The zip contains one `DkimSigner` folder: `DkimSigner.psd1`, `DkimSigner.psm1`, `ExchangeDkimSigner.dll`, `DkimSigner.Cli.dll`, dependency DLLs, `dkim-exchange-<version>.html`, and `dkim-exchange-<version>.cdx.json`.
 * `install.ps1` and `uninstall.ps1` are not in the 3.5.x packages. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner`. Uninstall with `Uninstall-DkimSigner`.
@@ -126,7 +126,7 @@ Production projects set `Deterministic` to true. The agent project no longer ref
 * `Install-DkimSigner` limits `C:\Program Files\Exchange DkimSigner\keys` to Administrators, SYSTEM, and Network Service. A folder whose ACL was already set by an administrator is left alone.
 * A local zip install checks `SHA256SUMS.txt` when that file sits next to the package. Extraction rejects archive paths outside the extract root.
 * Older flat 3.5.x packages and packages with `Src\*\bin\Release` are still accepted by the package checker.
-* `SECURITY.md` states that 3.5.x is the supported line and points vulnerability reports at GitHub private advisories for `ehlo-pl/dkim-exchange`.
+* `SECURITY.md` states that 3.5.x is the supported line and points vulnerability reports at GitHub private advisories for `ehlo-pl/dkim-exchange-transportagent`.
 
 ## Build, tests, and CI
 

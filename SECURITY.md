@@ -15,7 +15,7 @@ Please do not report security issues in a public GitHub issue or discussion.
 
 Use GitHub private vulnerability reporting:
 
-https://github.com/ehlo-pl/dkim-exchange/security/advisories/new
+https://github.com/ehlo-pl/dkim-exchange-transportagent/security/advisories/new
 
 Include the affected DKIM Signing Transport Agent for Exchange Server SE version, the Exchange Server version, the impact, and steps to reproduce.
 

@@ -1,8 +1,8 @@
 ﻿# DKIM Signing Transport Agent for Exchange Server SE
 
-This repository continues development of [Pro/dkim-exchange](https://github.com/Pro/dkim-exchange), which has had no new release since 3.4.0 (April 2022).
+This repository continues development of [Pro/dkim-exchange](https://github.com/Pro/dkim-exchange), which has had no new release since 3.4.0 (April 2022. or middle 2024 for minor changes).
 
-* Version 3.5.0 and later are published on this repository's [Releases](https://github.com/ehlo-pl/dkim-exchange/releases) page.
+* Version 3.5.0 and later are published on this repository's [Releases](https://github.com/ehlo-pl/dkim-exchange-transportagent/releases) page under the new maintenance team (or single person - depend on volunteners number)
 * Version 3.4.0 and earlier, and the Wiki, remain in the original repository.
 * The configuration tool in 3.4.0 and earlier checks the original repository for updates, so it won't offer 3.5.0 or later. To upgrade, download `dkim-exchange-<version>.zip` from the Releases page.
 
@@ -47,6 +47,6 @@ You need Visual Studio 2022 or its Build Tools, the .NET Framework 4.8 targeting
 .\build\build.ps1
 ```
 
-This builds the solution, runs the tests and creates `dist\dkim-exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `dkim-exchange-<version>.html`. The same folder contains the CycloneDX SBOM `dkim-exchange-<version>.cdx.json`. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner`.
+This builds the solution, runs the tests and creates `dist\dkim-exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `dkim-exchange-<version>.html`. The same folder contains the CycloneDX SBOM `dkim-exchange-<version>.cdx.json`. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner` (install folder remains the same).
 
 GitHub Actions runs the same script. The package is attached to each workflow run.
