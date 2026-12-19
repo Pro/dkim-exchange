@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1BA6FB49-0C9E-4541-BC07-A3BA1F187685}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>DkimSigner.Tests</RootNamespace>
+    <AssemblyName>DkimSigner.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>7.3</LangVersion>
+    <Deterministic>true</Deterministic>
+    <IsTestProject>true</IsTestProject>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Copied to the output, because there is no Exchange in the GAC when the tests run -->
+    <Reference Include="Microsoft.Exchange.Data.Common">
+      <HintPath>..\..\src\Exchange.DkimSigner\lib\Exchange 15\Microsoft.Exchange.Data.Common.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Exchange.Data.Transport">
+      <HintPath>..\..\src\Exchange.DkimSigner\lib\Exchange 15\Microsoft.Exchange.Data.Transport.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AgentSettingsTests.cs" />
+    <Compile Include="DkimDnsCheckTests.cs" />
+    <Compile Include="DkimSigningTests.cs" />
+    <Compile Include="KeyFolderTests.cs" />
+    <Compile Include="KeyHelperTests.cs" />
+    <Compile Include="ReleasePackageTests.cs" />
+    <Compile Include="CliTests.cs" />
+    <Compile Include="PowerShellWhatIfTests.cs" />
+    <Compile Include="SelectorNameTests.cs" />
+    <Compile Include="SenderTrustTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\resources\private.der">
+      <Link>TestData\private.der</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\resources\private.pem">
+      <Link>TestData\private.pem</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Exchange.DkimSigner\Exchange.DkimSigner.csproj">
+      <Project>{B268609E-DDDF-44E3-A246-04A1E4A55AC4}</Project>
+      <Name>Exchange.DkimSigner</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\Configuration.DkimSigner.Cli\Configuration.DkimSigner.Cli.csproj">
+      <Project>{6F2C1A90-4D8E-4B17-9C3A-2E7F0B5D8A41}</Project>
+      <Name>Configuration.DkimSigner.Cli</Name>
+      <!-- KeyHelper and the Configuration classes are compiled into both assemblies; keep the CLI library behind an alias -->
+      <Aliases>dkimcli</Aliases>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk">
+      <Version>18.13.0</Version>
+    </PackageReference>
+    <PackageReference Include="MSTest.TestAdapter">
+      <Version>4.5.3</Version>
+    </PackageReference>
+    <PackageReference Include="MSTest.TestFramework">
+      <Version>4.5.3</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
