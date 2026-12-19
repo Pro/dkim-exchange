@@ -17,6 +17,7 @@ This repository contains a Microsoft Exchange transport agent. The release is di
 - `docs/` - project documentation, including `docs/code-review/` for the 18 December 2026 review and its follow-up status.
 - `.github/workflows/` - CI and tag-driven release.
 - `SECURITY.md` - supported versions and private vulnerability reporting.
+- `AI.md` - AI use is allowed; a human must still control and test the change.
 - `DkimSigner.sln` - Visual Studio solution.
 
 The CLI library links selected source files from `src/Exchange.DkimSigner/` rather than duplicating implementations. Do not create a second copy when changing shared configuration, domain, or key code.

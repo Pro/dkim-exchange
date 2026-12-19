@@ -11,4 +11,5 @@
 * [Transport agent internals](tranport-agent-internals.md)
 * [Troubleshooting](Troubleshooting.md)
 * [Contributing](Contributing.md)
+* [AI usage](../AI.md)
 * [Security policy](../SECURITY.md)

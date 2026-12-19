@@ -37,6 +37,8 @@ We recommend to set up SPF (http://www.open-spf.org/) and DMARC (https://dmarc.o
 
 Documentation for 3.5.x is in the [`docs`](docs/Home.md) folder. The original [Wiki](https://github.com/Pro/dkim-exchange/wiki) still covers 3.4.0 and earlier.
 
+AI tools may be used when contributing. A person still has to review the change and show that it was tested. The migration from 3.4.0 (2022) to 3.5+ was done that way. See [AI usage](AI.md).
+
 ## Building
 
 You need Visual Studio 2022 or its Build Tools, the .NET Framework 4.8 targeting pack and the .NET SDK. Run in PowerShell:
